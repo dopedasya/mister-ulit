@@ -89,7 +89,7 @@ function menu(){
  return '<button class="track '+(selected?'selected':'')+'" '+(locked?'disabled':'')+' aria-pressed="'+selected+'"><div class="cover">'+cover(i)+'</div><div class="desc"><div class="tag">ЛЕВЕЛ 0'+(i+1)+(best[i]?' • '+best[i]+'%':'')+'</div><div class="name">'+name+'</div><div class="meta">'+icon('beat')+bpm[i]+' BPM <i></i>'+icon('time')+'0:'+Math.round(beats[i]*60/bpm[i])+'</div></div><div class="state">'+icon(locked?'lock':selected?'check':'play')+'</div></button>'
  }).join('')
  document.querySelectorAll('.track').forEach((el,i)=>el.onclick=()=>{level=i;menu()})
- $('#start').innerHTML=icon('play')+'Погнали!'
+ $('#start').innerHTML=icon('play')+'Погналі'
 }
 function popup(title,copy,label,action,back=true){
  modal.innerHTML='<h2>'+title+'</h2><p>'+copy+'</p><button class="go">'+label+'</button>'+(back?'<button class="back">Назад до левелів</button>':'')
@@ -212,7 +212,7 @@ function finish(){
  stop();mode='result'
  let pct=Math.floor(100*hits/chart.length),pass=pct>=70,advance=pass&&level<2
  best[level]=Math.max(best[level],pct);try{localStorage.ulitRecords=JSON.stringify(best)}catch{}
- popup(pass?(advance?'Єсть! Левел твій!':'Всьо, ти легенда!'):'Шо, ще разок?',score+' балів · Макс. комбо × '+record+'<br>Влучань '+hits+' з '+chart.length+' ('+pct+'%)'+(pass?'':'<br>Шоб пройти, нада хоча б 70%'),advance?'Далі погнали!':'Давай ще!',()=>{if(advance)level++;start()})
+ popup(pass?(advance?'Єсть! Левел твій!':'Всьо ти лігенда'):'Шо, ще разок?',score+' балів · Макс. комбо × '+record+'<br>Влучань '+hits+' з '+chart.length+' ('+pct+'%)'+(pass?'':'<br>Шоб пройти, нада хоча б 70%'),advance?'Далі погналі!':'Давай ще!',()=>{if(advance)level++;start()})
 }
 function pause(){
  if(mode!=='playing')return
