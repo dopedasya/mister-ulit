@@ -1,0 +1,60 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Мистер Улит • Ритм-игра</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090c13;color:white;font:16px Arial,sans-serif;--y:#eaff38;--c:#44f7e4;user-select:none}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 52% 30%,#14303b77,transparent 55%),repeating-linear-gradient(125deg,transparent 0 44px,#ffffff04 45px 46px);pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;touch-action:manipulation}button:focus-visible{outline:3px solid white}button:disabled{cursor:default}
+svg{width:24px;height:24px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#hero{position:fixed;inset:0 44% 0 0;background:url(hero.png) center 30%/cover;mask-image:linear-gradient(90deg,black 70%,transparent 100%)}
+#hero>div{position:absolute;inset:0;background-size:cover;background-position:inherit;opacity:0}
+#talk{background-image:url(talk.png)}
+#yell{background-image:url(yell.png)}
+#hero[data-mouth="1"] #talk,#hero[data-mouth="2"] #yell{opacity:1}
+#hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 51%,#05091444 63%,#060a13dd 100%)}
+#brand{position:fixed;bottom:9%;left:6%;font:italic 1000 clamp(52px,min(7.3vw,11vh),140px)/.86 'Arial Black',Arial;letter-spacing:-.075em;transform:rotate(-7deg);filter:drop-shadow(5px 7px #070913);-webkit-text-stroke:.025em}
+#brand b{display:block;font-size:1.58em;color:var(--y);letter-spacing:-.09em}
+#brand:after{content:"";display:block;width:104%;height:.21em;background:var(--c);clip-path:polygon(0 55%,100% 0,89% 30%,98% 30%,12% 94%,22% 62%)}
+nav{display:flex;gap:12px;position:absolute;right:4%;top:4%;z-index:4}
+nav button{background:#161c27;border:1px solid #333c49;border-radius:50%;height:46px;width:46px}nav button:hover,.track:hover{border-color:var(--c)}
+main{position:relative;margin-left:53%;width:min(41%,610px);min-height:100svh;display:grid;align-content:center;padding:94px 0 44px}
+h1,h2,.go,.name,#shout,#judge{font-family:'Arial Black',Arial,sans-serif;font-weight:1000;font-style:italic;text-transform:uppercase;letter-spacing:-.045em;margin:0}
+h1{font-size:clamp(29px,3.2vw,54px);line-height:1.2;margin-bottom:3.5vh}
+h1:before{content:"";display:inline-block;background:repeating-linear-gradient(90deg,var(--c) 0 21%,transparent 21% 32%);transform:skew(-18deg);width:.75em;height:.72em;margin-right:.34em}
+#list{display:grid;gap:clamp(11px,1.9vh,22px)}
+.track{position:relative;display:flex;align-items:center;text-align:left;gap:5%;padding:10px 5% 10px 10px;background:linear-gradient(110deg,#202635,#121721);border:2px solid #2a3241;border-radius:16px;width:100%}
+.selected{border-color:var(--c);background:linear-gradient(110deg,#15363d,#0d242b);box-shadow:0 0 26px #21e8cd16}
+.cover{width:22%;max-width:12vh;aspect-ratio:1;border-radius:9px;overflow:hidden;flex:none}
+.cover svg{width:100%;height:100%;stroke:none}
+.desc{flex:1}.tag{font:bold 12px Arial;color:#a7afc2;letter-spacing:1.6px}.selected .tag,.selected .state{color:var(--c)}
+.name{font-size:clamp(18px,1.9vw,32px);margin:.14em 0 .25em;line-height:1.25}
+.meta{font:bold 14px Arial;color:#bdc5d3;display:flex;align-items:center;gap:8px}.meta svg{width:15px;height:15px}.meta i{height:4px;width:4px;border-radius:50%;background:#778095;margin:0 3px}
+.state{color:#9099ac}.state svg{width:27px;height:27px}
+.go{width:100%;border-radius:12px;background:var(--y);color:#0a1016;font-size:clamp(20px,2vw,31px);padding:.65em;margin-top:4vh;box-shadow:0 5px #879819;transition:.15s}
+.go:hover{transform:translateY(-2px);filter:brightness(1.08)}.go:active{transform:translateY(4px)}.go svg{margin-right:12px;fill:currentColor;vertical-align:-2px}
+#stage{position:relative;margin-left:50%;width:min(46%,650px);height:100svh;display:flex;flex-direction:column;padding:4vh 0 2vh}
+#hud{display:flex;justify-content:space-between;align-items:center;font-weight:bold;margin:0 6px 16px}#points{font:italic bold 25px Arial;color:var(--y)}
+progress{width:100%;height:6px;appearance:none;border:none;background:#263346}progress::-webkit-progress-bar{background:#263346}progress::-webkit-progress-value{background:var(--c)}
+#road{position:relative;flex:1;touch-action:none;overflow:hidden;display:flex;background:#090c14ed}
+.lane{flex:1;border:1px solid #ffffff17;position:relative;background:linear-gradient(transparent 55%,#2ae3ed0d)}.lane.on{background:linear-gradient(transparent,#42ffe655)}
+.key{position:absolute;top:84%;left:50%;transform:translate(-50%,-50%);width:86%;height:10%;display:grid;place-items:center;background:#24323f;border:2px solid #9afff5;border-radius:10px;font:bold 24px Arial}
+.note{position:absolute;width:21%;height:8%;background:linear-gradient(#acfff7,#19e6dd);box-shadow:inset 0 -6px #119ca9,0 0 23px #24ffff44;border-radius:9px;transform:translateY(-50%);border:2px solid white}
+.note.alt{background:linear-gradient(#f8ffad,var(--y));box-shadow:inset 0 -6px #b0bb19,0 0 20px #eeff0044}
+#judge,#shout{position:absolute;pointer-events:none;top:56%;left:50%;transform:translate(-50%,-50%);font-size:clamp(25px,4vw,60px);text-shadow:3px 4px #090b13;white-space:nowrap;color:var(--y);z-index:2}
+#shout{left:34%;top:56%;font-size:min(3.6vw,6vh);background:var(--y);color:black;padding:.15em .45em;transform:translate(-50%,-50%) rotate(-12deg);text-shadow:none}
+#combo{text-align:center;font:bold 17px Arial;position:absolute;bottom:3%;width:100%;letter-spacing:2px}
+.play nav{left:3%;right:auto}.play #brand{font-size:min(5vw,8vh)}
+dialog{background:#141b26;color:white;border:1px solid #334252;padding:32px;border-radius:20px;width:min(92%,430px);line-height:1.6;text-align:center}dialog::backdrop{background:#030810bc;backdrop-filter:blur(6px)}h2{color:var(--c);font-size:29px}dialog .go{margin-top:14px;font-size:20px}.back{margin-top:20px;font-weight:bold}
+[hidden]{display:none!important}
+@media(max-width:800px) and (orientation:portrait){
+#hero{position:absolute;width:100%;height:46svh;mask-image:linear-gradient(black 65%,transparent);background-position:center 28%}
+#brand{position:absolute;top:24svh;bottom:auto;font-size:min(11vw,7svh)}
+main{margin:auto;width:90%;min-height:0;padding:47svh 0 25px}h1{font-size:25px;margin-bottom:15px}.track{padding:6px 14px 6px 6px;border-radius:12px}.cover{max-width:8svh}.tag,.meta{font-size:11px}.name{font-size:17px}.go{margin-top:2vh}nav{top:14px}nav button{width:40px;height:40px}
+.play #brand{display:none}#stage{width:100%;margin:0;padding:26svh 0 0}.play #hero{height:32svh}#shout{top:20%;left:70%;font-size:5vw}#hud{margin:0 12px 5px;text-shadow:1px 1px black}
+}
+@media(max-height:620px) and (orientation:landscape){main{padding:16px 0;margin-left:50%;width:48%}nav{left:2%;right:auto}.track{padding:4px 12px 4px 4px}.go,h1{margin:8px 0}.tag,.meta{font-size:10px}.name{font-size:16px}}
+</style>
+<div id="hero"><div id="talk"></div><div id="yell"></div></div><div id="brand">МИСТЕР<b>УЛИТ</b></div>
+<nav><button id="sound" aria-label="Звук"></button><button id="help" aria-label="Как играть"></button></nav>
+<main><h1>Выбор уровня</h1><div id="list"></div><button class="go" id="start"></button></main>
+<section id="stage" hidden><div id="hud"><span id="song"></span><span id="points"></span></div><progress value="0" max="1"></progress><div id="road"><div id="judge"></div><div id="combo"></div></div></section><div id="shout" hidden></div>
+<dialog></dialog>
+<script>
