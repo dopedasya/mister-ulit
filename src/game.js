@@ -9,7 +9,7 @@ const icons={
  beat:'M2 12h5l3-9 4 18 3-9h5',time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2'
 }
 const icon=k=>'<svg viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'
-const songs=['Первый бит','Ночной район','Перегруз'], bpm=[96,120,150], beats=[64,88,120]
+const songs=['Перший біток','Нічний двіж','Повний рознос'], bpm=[96,120,150], beats=[64,88,120]
 function cover(i){
  const c=['#21f7de','#eb62ff','#ff712c'][i]
  let art=[
@@ -23,16 +23,16 @@ let level=0,best=[0,0,0],silent=false,mode='menu'
 try{best=JSON.parse(localStorage.ulitRecords)||best}catch{}
 function menu(){
  mode='menu';modal.close();document.body.className='';$('main').hidden=false;$('#stage').hidden=true;$('#shout').hidden=true
- $('#help').innerHTML=icon('help');$('#help').ariaLabel='Как играть'
+ $('#help').innerHTML=icon('help');$('#help').ariaLabel='Шо тут робить?'
  $('#list').innerHTML=songs.map((name,i)=>{
  let locked=i>0&&best[i-1]<70, selected=i===level
- return '<button class="track '+(selected?'selected':'')+'" '+(locked?'disabled':'')+' aria-pressed="'+selected+'"><div class="cover">'+cover(i)+'</div><div class="desc"><div class="tag">УР. 0'+(i+1)+(best[i]?' • '+best[i]+'%':'')+'</div><div class="name">'+name+'</div><div class="meta">'+icon('beat')+bpm[i]+' BPM <i></i>'+icon('time')+'0:'+Math.round(beats[i]*60/bpm[i])+'</div></div><div class="state">'+icon(locked?'lock':selected?'check':'play')+'</div></button>'
+ return '<button class="track '+(selected?'selected':'')+'" '+(locked?'disabled':'')+' aria-pressed="'+selected+'"><div class="cover">'+cover(i)+'</div><div class="desc"><div class="tag">ЛЕВЕЛ 0'+(i+1)+(best[i]?' • '+best[i]+'%':'')+'</div><div class="name">'+name+'</div><div class="meta">'+icon('beat')+bpm[i]+' BPM <i></i>'+icon('time')+'0:'+Math.round(beats[i]*60/bpm[i])+'</div></div><div class="state">'+icon(locked?'lock':selected?'check':'play')+'</div></button>'
  }).join('')
  document.querySelectorAll('.track').forEach((el,i)=>el.onclick=()=>{level=i;menu()})
- $('#start').innerHTML=icon('play')+'Играть'
+ $('#start').innerHTML=icon('play')+'Погнали!'
 }
 function popup(title,copy,label,action,back=true){
- modal.innerHTML='<h2>'+title+'</h2><p>'+copy+'</p><button class="go">'+label+'</button>'+(back?'<button class="back">К уровням</button>':'')
+ modal.innerHTML='<h2>'+title+'</h2><p>'+copy+'</p><button class="go">'+label+'</button>'+(back?'<button class="back">Назад до левелів</button>':'')
  $('dialog .go').onclick=()=>{modal.close();action()}
  if(back)$('.back').onclick=()=>{stop();menu()}
  modal.showModal()
@@ -111,7 +111,7 @@ function tick(){
  if(a.done)continue
  let dt=a.t-t
  if(dt>beat*3.5)break
- if(dt<-.16){a.done=true;a.el?.remove();combo=0;feedback('Мимо',false);continue}
+ if(dt<-.16){a.done=true;a.el?.remove();combo=0;feedback('Мимо!',false);continue}
  if(!a.el){a.el=document.createElement('div');a.el.className='note'+(a.lane%2?' alt':'');a.el.style.left=(2+25*a.lane)+'%';road.append(a.el)}
  a.el.style.top=(84-dt*28/beat)+'%'
  }
@@ -131,10 +131,10 @@ function hit(i){
  let t=ctx.currentTime-zero
  lanes[i].animate([{background:'#42ffe677'},{background:'transparent'}],180)
  let a=chart.find(a=>!a.done&&a.lane===i&&Math.abs(t-a.t)<=.16)
- if(!a){combo=0;feedback('Мимо',false);return}
+ if(!a){combo=0;feedback('Мимо!',false);return}
  a.done=true;a.el?.remove();hits++;record=Math.max(record,++combo)
  let perfect=Math.abs(t-a.t)<.08
- score+=(perfect?100:65)+Math.min(combo,30)*2;feedback(perfect?'Идеально!':'Хорошо!',true)
+ score+=(perfect?100:65)+Math.min(combo,30)*2;feedback(perfect?'Чотко!':'Нормас!',true)
  synth(ctx.currentTime,660+i*110,.11,.14)
  if(voice&&voice.ends>ctx.currentTime){
   voice.volume.gain.setTargetAtTime(0,ctx.currentTime,.006)
@@ -143,7 +143,7 @@ function hit(i){
  voice=ctx.createBufferSource();voice.buffer=samples[a.call];voice.playbackRate.value=a.call?(level===2?1.17:1):1.12
  let gain=ctx.createGain();voice.volume=gain;gain.gain.value=.46;voice.connect(gain);gain.connect(out)
  voice.began=ctx.currentTime;voice.call=a.call;voice.start(voice.began);voice.ends=voice.began+voice.buffer.duration/voice.playbackRate.value
- let el=$('#shout');el.hidden=false;el.textContent=['ААААА!','МИСТЕР УЛИТ!','ДЖАААВААА!'][a.call]
+ let el=$('#shout');el.hidden=false;el.textContent=['ААААА!','МІСТЕР УЛИТ!','ДЖАААВААА!'][a.call]
  el.animate([{opacity:0,scale:.6},{opacity:1,scale:1.08},{scale:1}],150)
  $('#hero').animate([{filter:'brightness(1.4)'},{filter:'brightness(1)'}],190)
 }
@@ -152,14 +152,14 @@ function finish(){
  stop();mode='result'
  let pct=Math.floor(100*hits/chart.length),pass=pct>=70,advance=pass&&level<2
  best[level]=Math.max(best[level],pct);try{localStorage.ulitRecords=JSON.stringify(best)}catch{}
- popup(pass?(advance?'Уровень пройден!':'Все уровни пройдены!'):'Ещё попытка?',score+' очков · Макс. комбо × '+record+'<br>Попадания '+hits+' из '+chart.length+' ('+pct+'%)'+(pass?'':'<br>Для прохождения нужно 70%'),advance?'Следующий уровень':'Сыграть ещё',()=>{if(advance)level++;start()})
+ popup(pass?(advance?'Єсть! Левел твій!':'Всьо, ти легенда!'):'Шо, ще разок?',score+' балів · Макс. комбо × '+record+'<br>Влучань '+hits+' з '+chart.length+' ('+pct+'%)'+(pass?'':'<br>Шоб пройти, нада хоча б 70%'),advance?'Далі погнали!':'Давай ще!',()=>{if(advance)level++;start()})
 }
 function pause(){
  if(mode!=='playing')return
  mode='paused';mouth(0);cancelAnimationFrame(frame);ctx.suspend()
- popup('Пауза','Нажимай D, F, J, K или касайся дорожек в момент совпадения блоков с клавишами.','Продолжить',()=>{mode='playing';const active=ctx;active.resume().then(()=>{if(ctx===active&&mode==='playing')tick()}).catch(err=>{if(ctx===active)console.error(err)})})
+ popup('Біт на паузі','Як блок доїде до кнопки внизу, жми D, F, J, K або тицяй по доріжці.','Їдем далі!',()=>{mode='playing';const active=ctx;active.resume().then(()=>{if(ctx===active&&mode==='playing')tick()}).catch(err=>{if(ctx===active)console.error(err)})})
 }
-$('#help').onclick=()=>mode==='menu'?popup('Как играть','Когда блок совпадёт с клавишей внизу, нажми D, F, J или K. Можно кликать или касаться любой части нужной дорожки.<br><br>Попади хотя бы по 70% блоков, чтобы пройти уровень. Пробел — пауза.','Понятно',()=>{},false):pause()
+$('#help').onclick=()=>mode==='menu'?popup('Шо тут робить?','Як блок наїде на кнопку внизу, жми D, F, J або K. Можна й мишкою чи пальцем тицять по тій самій доріжці.<br><br>Шоб пройти левел, нада влучить хоча б у 70% блоків. Пауза — на пробіл.','Всьо ясно!',()=>{},false):pause()
 $('#start').onclick=start
 modal.oncancel=e=>{e.preventDefault();if(mode==='result')menu();else $('dialog .go').click()}
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
